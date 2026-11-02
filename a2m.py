@@ -150,10 +150,11 @@ class A2M:
             daily_menu = next((menu for menu in self.menu if menu['day'] == day_of_month))  
             if not daily_menu['off-day']:
                 dishes = [
-                    dish for dish in self.menu_raw['platos']
+                    dish for dish in self.scheduled_raw['planificacionPlatos']
                     if all([
-                        dish['rotacion'] == daily_menu['rotation'],
-                        dish['diaSemana'] == daily_menu['day-of-week']
+                        dish['fecha'].split('-')[0] == daily_menu['year'],
+                        dish['fecha'].split('-')[1] == daily_menu['month'],
+                        dish['fecha'].split('-')[2].split('T')[0] == daily_menu['day']
                         ])
                 ]
                 dishes.sort(key = lambda d: d['ordenPlato'])
